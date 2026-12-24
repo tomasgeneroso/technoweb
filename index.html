@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112">
+<title>Technoweb — Underground electronic culture</title>
+<meta name="description" content="Archivo independiente de música electrónica, sets y fechas. Cultura underground sin fronteras.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mixer.css">
+<link rel="stylesheet" href="hardware.css">
+<link rel="stylesheet" href="object3d.css">
+<link rel="stylesheet" href="identity.css">
+<link rel="stylesheet" href="liquid.css">
+<link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+<header class="nav" id="inicio"><a class="logo" href="#inicio" aria-label="Technoweb, inicio"><span class="logomark">✳</span>TECHNO<span>WEB</span></a><nav aria-label="Navegación"><a href="#sets">Sets</a><a href="#eventos">Fechas</a><a href="#nosotros">About</a></nav><button class="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></header>
+<main>
+<div class="motion-backdrop" aria-hidden="true"></div>
+<div class="scroll-stage" id="scroll-stage"><section class="hero" aria-labelledby="hero-title">
+  <div class="hero-atmosphere" aria-hidden="true"><div class="liquid-field liquid-hero" aria-hidden="true"><canvas data-liquid="hero"></canvas></div><div class="hero-orbit"></div><div class="hero-orbit orbit-two"></div></div>
+  <div class="hero-copy"><p class="eyebrow"><i></i> ELECTRONIC MUSIC / INDEPENDENT CULTURE</p><h1 id="hero-title">NO SIGNAL.<br><span>PURE SOUND.</span></h1><p class="hero-description">Un punto de encuentro para el sonido underground. Explorá sets, descubrí artistas y encontrá tu próxima fecha.</p><div class="actions"><a class="button primary" href="#sets">Explorar sets</a><a class="button ghost" href="#eventos">Ver fechas</a></div></div>
+<div class="trim-journey"><div class="trim-fixed-scale" aria-hidden="true"></div><div class="trim-object floating-trim"><canvas id="trim-model" tabindex="0" role="img" aria-label="Perilla de trim tridimensional; girá al deslizar o arrastrar, o con las flechas del teclado"></canvas><canvas id="trim-fallback" aria-hidden="true"></canvas></div><div class="trim-readout"><span>TRIM</span><output id="trim-progress">0%</output></div></div>
+  <div class="hero-bottom"><span>BASEL · BERLIN · BUENOS AIRES</span><span class="scroll-cue"><i aria-hidden="true"></i> DESLIZÁ PARA SUBIR EL TRIM</span><span>DEMO / 2026</span></div>
+</section></div>
+<section class="ticker" aria-label="Géneros"> <div>TECHNO <b>✳</b> HARD GROOVE <b>✳</b> HYPNOTIC <b>✳</b> ACID <b>✳</b> INDUSTRIAL <b>✳</b> TECHNO <b>✳</b> HARD GROOVE <b>✳</b> HYPNOTIC <b>✳</b> ACID <b>✳</b> INDUSTRIAL <b>✳</b></div></section>
+<section class="section" id="sets"><div class="liquid-field liquid-archive" aria-hidden="true"><canvas data-liquid="archive"></canvas></div><div class="section-head"><div><p class="eyebrow"><i></i> THE ARCHIVE</p><h2>SET<span class="outline">S.</span></h2></div><p>Sesiones para perder la noción del tiempo.<br>Descubrí nuestro archivo de sonido.</p></div>
+<div class="toolbar"><div class="filters" role="group" aria-label="Filtrar por género" id="filters"></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar DJ o set" aria-label="Buscar DJ o set"></label><label class="sort"><span class="sr">Ordenar sets</span><select id="sort"><option value="newest">Más recientes</option><option value="popular">Más vistos</option><option value="name">Nombre A–Z</option></select></label></div>
+<div class="results-line"><span id="result-count" aria-live="polite"></span><span>ARCHIVO DIGITAL</span></div><div class="set-grid" id="set-grid"></div><div class="empty" id="empty" hidden>No encontramos sets con esos filtros. <button id="reset">Ver todos</button></div></section>
+<section class="section dates" id="eventos"><div class="liquid-field liquid-dates" aria-hidden="true"><canvas data-liquid="dates"></canvas></div><div class="section-head"><div><p class="eyebrow"><i></i> IN REAL LIFE</p><h2>FECHA<span class="outline">S.</span></h2></div><p>Conectá con el sonido fuera de la pantalla.</p></div><div class="dates-toolbar"><div class="date-controls" role="group" aria-label="Filtrar eventos"><button class="date-filter active" data-date="upcoming">Próximas</button><button class="date-filter" data-date="past">Pasadas</button></div><button class="button ghost" id="calendar-all">Descargar agenda (.ics)</button></div><div id="event-list" class="event-list"></div></section>
+<section class="about section" id="nosotros"><div class="about-art" aria-hidden="true"><div class="about-star">✳</div><span>TECHNOWEB / CLUB CULTURE</span></div><div><p class="eyebrow"><i></i> WHO WE ARE</p><h2>MORE THAN<br> <span class="outline">A FREQUENCY.</span></h2><p>Technoweb nace de la conexión entre música, arte y tecnología. Un espacio independiente para compartir sesiones, impulsar artistas y descubrir nuevas experiencias electrónicas.</p><a class="button ghost" href="#sets">Descubrir el archivo</a></div></section>
+</main>
+<footer><a class="logo" href="#inicio"><span class="logomark">✳</span>TECHNO<span>WEB</span></a><p>© 2026 Technoweb. Prototipo con contenido ficticio.</p><a href="#inicio">Volver arriba</a></footer>
+<dialog id="details" aria-labelledby="detail-title"><button class="close" aria-label="Cerrar">×</button><div id="detail-content"></div></dialog>
+<script src="app.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="trim3d.js" defer></script>
+<script src="liquid.js" defer></script>
+<script src="enhancements.js" defer></script>
+</body></html>
+

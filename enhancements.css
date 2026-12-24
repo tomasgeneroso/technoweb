@@ -1,0 +1,15 @@
+/* Progressive animation enhancement: no dependency may hide content if it fails. */
+.trim-three{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none!important}
+.trim-object[data-graphics-engine="three"] #trim-model{opacity:0!important;z-index:3;pointer-events:auto!important}
+.trim-object[data-graphics-engine="three"] #trim-fallback{display:none!important}
+html[data-motion-engine="gsap"] .motion-enter{animation:none!important}
+.set-card,.event-card{transform-style:preserve-3d}
+.cover{background:#14191d;background-image:var(--event-image);background-size:200% 300%;background-position:var(--cover-position,0 0)}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#0004,transparent 38%,#0008 90%);z-index:0;pointer-events:none}
+.cover .shape{display:none}
+.cover .cover-code,.cover .duration{z-index:2;background:#080c10b0;backdrop-filter:blur(5px);padding:4px 7px}
+.cover,.event-art{transform-origin:50% 60%;will-change:auto}
+.hero-copy .actions .primary{overflow:hidden;position:relative}
+.hero-copy .actions .primary::after{content:"";position:absolute;inset:-60% -50%;background:linear-gradient(115deg,transparent 43%,#fff7 50%,transparent 57%);transform:translateX(-75%);transition:transform .7s ease;pointer-events:none}
+.hero-copy .actions .primary:hover::after{transform:translateX(75%)}
+@media(prefers-reduced-motion:reduce){.set-card,.event-card,.cover,.event-art{transform:none!important}.hero-copy .actions .primary::after{display:none}}
