@@ -1,7 +1,7 @@
 /* A small self-contained 3D product renderer. Original lathed polymer geometry. */
 (()=>{
 'use strict';
-const canvas=document.getElementById('trim-model'),fallback=document.getElementById('trim-fallback'),stage=document.getElementById('scroll-stage');
+const canvas=document.getElementById('trim-model'),input=document.getElementById('trim-input'),fallback=document.getElementById('trim-fallback'),stage=document.getElementById('scroll-stage');
 if(!canvas||!fallback||!stage)return;
 const host=canvas.parentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)'),TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const normalize=v=>{let d=Math.hypot(...v)||1;return v.map(x=>x/d)};
@@ -70,7 +70,10 @@ reduce.addEventListener?.('change',scroll);
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;window.technoTrim?.adjust((e.clientX-drag.x)/170);drag.x=e.clientX});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=null});
-canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();window.technoTrim?.adjust(e.key==='ArrowLeft'?-.05:.05)}});
+// The native range input is the accessible control: assistive tech, Home/End and Page keys reach it as `input` events.
+input?.addEventListener('input',()=>window.technoTrim?.set(input.value/100));
+const arrowSteps={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};
+input?.addEventListener('keydown',e=>{const step=arrowSteps[e.key];if(!step||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault();window.technoTrim?.set((Math.round((window.technoTrim.progress||0)*20)+step)/20)});
 // Upgrade the existing procedural mesh with Three.js physical lighting when available.
 window.technoUpgradeTrim=function(THREE){
  if(!THREE||host.dataset.graphicsEngine==='three')return false;

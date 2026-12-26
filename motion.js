@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const hero=document.querySelector('.hero'),stage=document.getElementById('scroll-stage'),header=document.querySelector('.nav'),output=document.getElementById('trim-progress');
+  const hero=document.querySelector('.hero'),stage=document.getElementById('scroll-stage'),header=document.querySelector('.nav'),output=document.getElementById('trim-progress'),input=document.getElementById('trim-input');
   const els=['sets','eventos'].map(id=>document.getElementById(id));
   const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
   let pending=false,external=0,manual=0;
@@ -10,10 +10,13 @@
   const travel=()=>Math.max(200,stage.offsetHeight-hero.offsetHeight,hero.offsetHeight*.50);
   const start=()=>stage.getBoundingClientRect().top+scrollY()-(header?.offsetHeight||80);
   const embedded=window.self!==window.top;
-  window.technoTrim={progress:0,adjust(delta){
-    if(reduced.matches||maxScroll()<2){manual=clamp(this.progress+delta);external=manual;update();return;}
-    window.scrollTo({top:clamp(start()+travel()*clamp(this.progress+delta),0,maxScroll()),behavior:'instant'});
-  }};
+  window.technoTrim={progress:0,set(value){
+    const next=clamp(value);
+    if(reduced.matches||maxScroll()<2){manual=next;external=next;}
+    else window.scrollTo({top:clamp(start()+travel()*next,0,maxScroll()),behavior:'instant'});
+    // Read the position back right away so repeated key presses never start from a stale value.
+    update();
+  },adjust(delta){this.set(this.progress+delta);}};
   function update(){
     pending=false;
     const y=scrollY(),h=window.innerHeight,max=Math.max(1,maxScroll()),p=clamp(y/max);
@@ -22,7 +25,9 @@
     root.style.setProperty('--motion-progress',p.toFixed(4));
     root.style.setProperty('--trim-progress',local.toFixed(4));
     // Only the model's local rotation and numeric readout change.
-    if(output)output.value=Math.round(local*100)+'%';
+    const percent=Math.round(local*100);
+    if(output)output.textContent=percent+'%';
+    if(input&&input.getAttribute('aria-valuetext')!==percent+'%'){input.value=percent;input.setAttribute('aria-valuetext',percent+'%');}
     if(window.technoTrim.progress!==local){window.technoTrim.progress=local;document.dispatchEvent(new CustomEvent('technoweb:trim',{detail:local}));}
     root.style.setProperty('--hero-drift',Math.round(reduced.matches?0:clamp(y*.16,0,120))+'px');
     els.forEach((el,i)=>{if(!el)return;const r=el.getBoundingClientRect();root.style.setProperty(i?'--dates-drift':'--sets-drift',Math.round(reduced.matches?0:clamp((h*.45-r.top)*.10,-100,120))+'px')});
