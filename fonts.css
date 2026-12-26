@@ -1,0 +1,24 @@
+/* Self-hosted type system (SIL OFL 1.1, licences in /fonts).
+   Archivo carries text and, at its widest cut, headlines; Martian Mono carries technical data. */
+@font-face{
+  font-family:"Archivo";
+  src:url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-stretch:62% 125%;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Martian Mono";
+  src:url("fonts/martian-mono-condensed-latin.woff2") format("woff2");
+  font-weight:400 700;
+  font-display:swap;
+}
+:root{
+  --font:"Archivo",Arial,Helvetica,sans-serif;
+  --font-mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+h1,h2,.logo,.ticker,.card-body h3,.event-title,.event-date,.poster-brand,.poster-title,.detail-title{
+  font-family:var(--font);
+  font-weight:900;
+  font-stretch:125%;
+}

@@ -36,7 +36,7 @@ function activateMotion(gsap,ScrollTrigger){
  });
 }
 (async()=>{
- try{await script(GSAP+'gsap.min.js');await script(GSAP+'ScrollTrigger.min.js');activateMotion(window.gsap,window.ScrollTrigger)}catch(e){console.info('GSAP no disponible; se mantienen las animaciones nativas.')}
+ try{await script(GSAP+'gsap.min.js');await script(GSAP+'ScrollTrigger.min.js');activateMotion(window.gsap,window.ScrollTrigger)}catch(e){console.info('GSAP unavailable; keeping the native animations.')}
 })();
-(async()=>{try{const lib=await import(THREE);if(window.technoUpgradeTrim?.(lib))root.dataset.graphicsEngine='three'}catch(e){console.info('Three.js no disponible; se mantiene el modelo 3D original.')}})();
+(async()=>{try{const lib=await import(THREE);if(window.technoUpgradeTrim?.(lib))root.dataset.graphicsEngine='three'}catch(e){console.info('Three.js unavailable; keeping the original 3D model.')}})();
 })();

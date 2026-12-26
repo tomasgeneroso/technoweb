@@ -11,6 +11,13 @@ Abrir `index.html` desde la raíz del repositorio (o `dist/index.html` en el wor
 - Los eventos tienen horarios locales, DJs, flyers y exportación iCalendar (.ics), con las zonas horarias convertidas a UTC.
 - La conexión con Facebook es asistida: copiar datos, descargar flyer y abrir Facebook Events. La publicación se realiza manualmente. Una web alojada también puede compartir enlaces a fechas.
 - Todo el contenido es demostrativo; no hay venta de entradas ni audio disponible.
+- Los textos visibles están en inglés; las fechas usan el formato `en-GB`.
+
+## Tipografía, accesibilidad y vista previa
+
+- `fonts.css` define la tipografía: Archivo variable (textos, y títulos en su ancho máximo) y Martian Mono (datos técnicos). Los archivos están en `fonts/`, con sus licencias OFL.
+- La perilla TRIM se controla con un `<input type="range">` oculto a la vista: flechas (5 %), Re Pág/Av Pág, Inicio y Fin. El lienzo 3D es decorativo para los lectores de pantalla.
+- La vista previa al compartir usa `social-preview.jpg` (1200 × 630). `og:image` necesita una URL absoluta: si cambia el dominio, actualizarla en `index.html`.
 
 ## Repositorio y despliegue
 

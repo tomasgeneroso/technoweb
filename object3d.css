@@ -3,7 +3,9 @@
 .hero-art.trim-object{width:100%;height:100%;min-height:440px;position:relative;isolation:isolate;display:grid;place-items:center;padding:0;margin:0;overflow:visible}
 .trim-object canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:pan-y;outline:none}
 .trim-object canvas:active{cursor:grabbing}
-.trim-object canvas:focus-visible{outline:1px dashed #d9fc42;outline-offset:-5px}
+/* Visually hidden native slider; the knob shows its focus ring. Dragging stays on the canvas. */
+.trim-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.trim-object:has(.trim-input:focus-visible){outline:2px solid var(--acid);outline-offset:4px;border-radius:50%}
 #trim-fallback{display:none;pointer-events:none}
 .trim-object.software #trim-fallback{display:block}
 .trim-object.software #trim-model{opacity:0;z-index:1}
